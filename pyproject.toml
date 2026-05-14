@@ -1,0 +1,42 @@
+[project]
+name = "qsystem1-1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ccxt>=4.5.51",
+    "fastparquet>=2026.3.0",
+    "pandas>=2.3.3",
+    "pyarrow>=24.0.0",
+    "python-dotenv>=1.2.2",
+    "pandas-ta",
+    "catboost>=1.2.10",
+    "optuna>=4.8.0",
+    "scikit-learn>=1.8.0",
+    "hmmlearn>=0.3.3",
+    "datasets>=4.8.5",
+    "transformers>=5.7.0",
+    "torch==2.11.0+cu130",
+    "torchvision==0.26.0+cu130",
+    "accelerate>=1.13.0",
+    "numpy>=2.2.6",
+    "numba>=0.61.2",
+    "cctx>=1.0.0",
+    "feedparser>=6.0.12",
+    "bs4>=0.0.2",
+    "stable-baselines3>=2.8.0",
+    "gymnasium>=1.2.3",
+    "tensorboard>=2.20.0",
+]
+
+[tool.uv]
+index-strategy = "unsafe-best-match"
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }

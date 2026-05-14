@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QSystem ML Pipeline Architecture</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ 
+        startOnLoad: true, 
+        theme: 'base',
+        themeVariables: {
+          primaryColor: '#1e293b',
+          primaryTextColor: '#f8fafc',
+          primaryBorderColor: '#475569',
+          lineColor: '#64748b',
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '14px'
+        },
+        flowchart: {
+            curve: 'step',
+            nodeSpacing: 60,
+            rankSpacing: 60
+        }
+      });
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Solid dark slate */
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        .header {
+            text-align: left;
+            margin-bottom: 60px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 30px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+        }
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            font-weight: 300;
+            margin-top: 0;
+        }
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            letter-spacing: -0.01em;
+        }
+        .card {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .mermaid {
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+        .feature-item {
+            background: transparent;
+            border: 1px solid #1e293b;
+            border-radius: 6px;
+            padding: 24px;
+        }
+        .feature-item h3 {
+            margin-top: 0;
+            color: #e2e8f0;
+            font-size: 1.05rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        .feature-item h3::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #64748b;
+            margin-right: 12px;
+            border-radius: 1px;
+        }
+        .feature-item p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .feature-item code {
+            background: #1e293b;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: monospace;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>System Architecture</h1>
+            <p class="subtitle">End-to-End Machine Learning Pipeline for Time-Series Event Prediction</p>
+        </div>
+
+        <div class="card">
+            <h2>Pipeline Flow</h2>
+            <div class="mermaid">
+                flowchart TD
+                classDef core fill:#1e293b,stroke:#475569,stroke-width:1px,color:#f8fafc,rx:2,ry:2;
+                classDef data fill:transparent,stroke:#334155,stroke-width:1px,color:#94a3b8,stroke-dasharray: 4 4,rx:2,ry:2;
+                
+                A1[Historical OHLCV Data]:::data -.-> A
+                A2[Streaming News Feeds]:::data -.-> D
+                
+                A[1. Data Ingestion API]:::core --> B[2. Feature Engineering]:::core
+                B --> C[3. Unsupervised Regime Detection]:::core
+                C --> D[4. NLP Sentiment Scoring]:::core
+                D --> E[5. Model Training & Tuning]:::core
+                E --> F[6. Out-of-Sample Inference]:::core
+                F --> G[7. Event-Driven Simulation]:::core
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Feature Modalities</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Statistical Volatility</h3>
+                    <p>Captures dynamic volatility cones, normalized against historical baselines to identify volatility shocks and term structure differences.</p>
+                    <p><code>volatility</code>, <code>vol_z</code>, <code>vol_ratio</code></p>
+                </div>
+                <div class="feature-item">
+                    <h3>Microstructure Flow</h3>
+                    <p>Cumulative Volume Delta tracks the net aggressive taker order flow, revealing hidden institutional momentum before price moves.</p>
+                    <p><code>cvd</code>, <code>cvd_ma5</code></p>
+                </div>
+                <div class="feature-item">
+                    <h3>Latent Regimes</h3>
+                    <p>Unsupervised Gaussian Hidden Markov Model clusters complex multidimensional data into distinct market regimes (e.g., Choppy, Trending).</p>
+                    <p><code>hmm_state</code>, <code>hmm_prob_*</code></p>
+                </div>
+                <div class="feature-item">
+                    <h3>NLP Sentiment</h3>
+                    <p>FinBERT model analyzes raw text from financial news streams, outputting a continuous sentiment score aligned with the time-series resolution.</p>
+                    <p><code>news_sentiment</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
