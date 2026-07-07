@@ -169,7 +169,8 @@ The backtest intentionally prioritizes evaluation realism over exaggerated retur
 
 ### Latest Backtest Performance
 
-![Backtest Report](logs/backtest_report.png)
+![Backtest Report]<img width="4156" height="2969" alt="backtest_report" src="https://github.com/user-attachments/assets/472e2dd8-01b4-4685-b3eb-24fe1970b91f" />
+
 
 ```text
 ============================================================
