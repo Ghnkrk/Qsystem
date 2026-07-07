@@ -169,6 +169,8 @@ The backtest intentionally prioritizes evaluation realism over exaggerated retur
 
 ### Latest Backtest Performance
 
+![Backtest Report](logs/backtest_report.png)
+
 ```text
 ============================================================
   BACKTEST RESULTS
