@@ -167,6 +167,27 @@ Key components include:
 
 The backtest intentionally prioritizes evaluation realism over exaggerated returns.
 
+### Latest Backtest Performance
+
+```text
+============================================================
+  BACKTEST RESULTS
+============================================================
+  Period              : 2026-03-25 09:00:00  to  2026-05-13 10:30:00
+  Bars simulated      : 4,711
+  Total trades        : 18
+  Buy signals         : 10
+  Win rate (BUY legs) : 70.0%
+  Total return        : 0.05%
+  CAGR                : 0.38%
+  Sharpe (annual)     : 1.643
+  Max drawdown        : -0.06%
+  Calmar ratio        : 6.418
+  Final balance       : 1.0005
+============================================================
+```
+
+
 ---
 
 # Data Leakage Prevention
